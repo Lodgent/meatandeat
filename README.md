@@ -62,9 +62,30 @@ npm run preview
 
 ## Деплой на GitHub Pages
 
-1. В настройках репозитория: **Settings → Pages → Build and deployment → Source: GitHub Actions**
-2. Запушьте в ветку `main` — workflow `.github/workflows/deploy.yml` соберёт и опубликует сайт
-3. Сайт будет доступен по адресу `https://<username>.github.io/meatandeat/`
+### Шаг 1 — включить Pages (один раз)
+
+1. Откройте [Settings → Pages](https://github.com/Lodgent/meatandeat/settings/pages)
+2. **Build and deployment → Source:** выберите **Deploy from a branch**
+3. **Branch:** `gh-pages` → папка **`/ (root)`** → **Save**
+
+> Если раньше был выбран **GitHub Actions** и деплой падал с 404 — переключите на **Deploy from a branch**, как выше.
+
+### Шаг 2 — запушить код
+
+```bash
+git add .
+git commit -m "Fix GitHub Pages deploy"
+git push origin main
+```
+
+Workflow `.github/workflows/deploy.yml` соберёт проект и отправит файлы в ветку `gh-pages`.
+
+### Шаг 3 — проверить
+
+- Вкладка **Actions** — workflow должен завершиться успешно
+- Сайт: **https://lodgent.github.io/meatandeat/**
+
+Первый деплой может занять 1–3 минуты после включения Pages.
 
 ## Дальнейшее развитие
 
